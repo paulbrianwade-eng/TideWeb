@@ -5,7 +5,7 @@ import { getExercise } from '../data/exercises';
 import { TOTAL_WEEKS } from '../data/program';
 import { hybridComparableKey } from '../lib/hybrid';
 import { hasSpecifiedHybridLoads } from '../lib/analytics';
-import { FOUR_WEEK_COUNT, FOUR_WEEK_PLAN_ID } from '../data/mesocycle';
+import { FOUR_WEEK_PLAN_ID, fourWeekPhaseIndex } from '../data/mesocycle';
 
 /** V8 context actions. Typed as optional so screens degrade gracefully. */
 export interface V8Api {
@@ -25,7 +25,7 @@ export const phaseSettingsOf = (state: AppState) => ({
 });
 export const phaseIndex = (week: number, activePlan?: AppState['activePlan']) =>
   activePlan === FOUR_WEEK_PLAN_ID
-    ? (week - 1) % FOUR_WEEK_COUNT
+    ? fourWeekPhaseIndex(week)
     : Math.min(3, Math.max(0, Math.floor((week - 1) / Math.ceil(TOTAL_WEEKS / 4))));
 
 export type DayTag = 'STR' | 'Z2' | 'RUN' | 'HYB' | 'REST' | 'REC';

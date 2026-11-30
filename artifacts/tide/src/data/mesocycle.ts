@@ -1,11 +1,12 @@
 import type { AppState, BlockFormat, BlockKind, ExercisePrescription, Workout, WorkoutBlock } from '../types';
 import { buildV7 } from './v7';
 import { getExercise } from './exercises';
+import { addDays } from '../lib/date';
 
 // The attached routine is plain JavaScript; keep its programming source intact
 // and adapt its legacy week shape to TIDE's current workout model here.
 // @ts-ignore The user-supplied source has no TypeScript declaration file.
-import { weeks as sourceWeeks, weekLabels as sourceWeekLabels, MESO_START as sourceMesoStart } from './mesocycle-source.js';
+import { weeks as sourceWeeks, weekLabels as sourceWeekLabels, MESO_START as sourceMesoStart, specialWeeks as sourceSpecialWeeks } from './mesocycle-source.js';
 
 /** Lunes de inicio del mesociclo (definido en mesocycle-source.js). */
 export const MESO_START = sourceMesoStart as string;
@@ -13,6 +14,8 @@ export const MESO_START = sourceMesoStart as string;
 interface SourceExercise {
   name: string;
   reps?: string;
+  sets?: number;
+  rest?: string;
   target?: string;
   detail?: string;
 }
@@ -35,6 +38,10 @@ interface SourceDay {
 }
 
 const sourceWeeksTyped = sourceWeeks as unknown as SourceDay[][];
+
+interface SpecialWeek { start: string; label: string; days: SourceDay[] }
+/** Semanas intercaladas (p. ej. semana de running sin equipo): reemplazan esa semana y corren el ciclo. */
+const specialWeeksTyped = (sourceSpecialWeeks ?? []) as unknown as SpecialWeek[];
 
 export const FOUR_WEEK_PLAN_ID = 'home-mesocycle-4week' as const;
 export const FOUR_WEEK_PHASES = sourceWeekLabels as string[];
@@ -176,6 +183,8 @@ const prescription = (exercise: SourceExercise): ExercisePrescription => {
   return {
     exerciseId: exercise.name,
     ...(ordered ? { order: ordered[1], reps: ordered[2] } : exercise.reps ? { reps: exercise.reps } : {}),
+    ...(exercise.sets ? { sets: exercise.sets } : {}),
+    ...(exercise.rest ? { rest: exercise.rest } : {}),
     ...(exercise.target ? { load: exercise.target } : {}),
     ...(exercise.detail ? { instructions: exercise.detail } : {}),
   };
@@ -206,7 +215,7 @@ const equipmentForRoutine = (day: SourceDay, original: Workout): string[] => {
   return [...equipment];
 };
 
-const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workout => {
+const mapDay = (original: Workout, source: SourceDay, cycleWeek: number, label?: string): Workout => {
   const blocks: WorkoutBlock[] = source.blocks.map((block, index) => {
     const minutes = Math.max(1, Math.round(Number(block.duration) || 1));
     return {
@@ -235,7 +244,7 @@ const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workou
     id,
     week: original.week,
     name: source.title,
-    subtitle: `${FOUR_WEEK_PHASES[cycleWeek - 1] ?? `Semana ${cycleWeek}`} · ${source.subtitle ?? source.name}`,
+    subtitle: `${label ?? FOUR_WEEK_PHASES[cycleWeek - 1] ?? `Semana ${cycleWeek}`} · ${source.subtitle ?? source.name}`,
     objective: source.intro,
     duration: `${totalMinutes} min`,
     plannedRpe: isRest ? '—' : phaseRpe[cycleWeek - 1] ?? '8',
@@ -254,11 +263,26 @@ const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workou
   };
 };
 
+/** Índice 0-3 de la fase (S1…S4) para la semana N del calendario, contando las semanas especiales intercaladas. */
+export const fourWeekPhaseIndex = (week: number, start: string = MESO_START): number => {
+  const monday = addDays(start, (week - 1) * 7);
+  const shift = specialWeeksTyped.filter(w => w.start >= start && w.start < monday).length;
+  return (((week - 1 - shift) % FOUR_WEEK_COUNT) + FOUR_WEEK_COUNT) % FOUR_WEEK_COUNT;
+};
+
 /** Four prescribed weeks repeated four times to fit TIDE's 16-week calendar. */
 export const buildFourWeekMesocycle = (start: string): Workout[] => {
   const templates = buildV7(start);
   return templates.map(template => {
-    const cycleWeek = ((template.week - 1) % FOUR_WEEK_COUNT) + 1;
+    const monday = addDays(template.date, -(template.day - 1));
+    const special = specialWeeksTyped.find(w => w.start === monday);
+    if (special) {
+      const source = special.days[template.day - 1];
+      return source ? mapDay(template, source, 1, special.label) : template;
+    }
+    // Cada semana especial ya pasada corre el ciclo un lugar: no se saltea ninguna semana.
+    const shift = specialWeeksTyped.filter(w => w.start >= start && w.start < monday).length;
+    const cycleWeek = ((((template.week - 1 - shift) % FOUR_WEEK_COUNT) + FOUR_WEEK_COUNT) % FOUR_WEEK_COUNT) + 1;
     const source = sourceWeeksTyped[cycleWeek - 1]?.[template.day - 1];
     if (!source) return template;
     return mapDay(template, source, cycleWeek);
