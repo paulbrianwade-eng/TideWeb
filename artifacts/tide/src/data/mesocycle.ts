@@ -10,6 +10,12 @@ import { weeks as sourceWeeks, weekLabels as sourceWeekLabels, MESO_START as sou
 /** Lunes de inicio del mesociclo (definido en mesocycle-source.js). */
 export const MESO_START = sourceMesoStart as string;
 
+/** Fecha de inicio corta para textos (ej. "14/12"). */
+export const MESO_START_LABEL = (() => {
+  const [, m, d] = MESO_START.split('-');
+  return `${Number(d)}/${Number(m)}`;
+})();
+
 interface SourceExercise {
   name: string;
   reps?: string;
