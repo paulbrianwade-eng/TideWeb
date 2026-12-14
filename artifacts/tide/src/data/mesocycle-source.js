@@ -11,8 +11,9 @@
 //   bici de aire, cinta, trineo y barra de dominadas. Cada ejercicio que depende de una
 //   máquina que puede faltar en la sede trae su alternativa en el detalle.
 //
-// Estructura días de fuerza: Calentamiento fijo (7) → Fuerza 4 rondas cada 3' (principal + explosivo + accesorio)
-//   → Híbrido largo 20-24' (32' sábado) con 2 ejercicios de core integrados. Jueves run, domingo descanso.
+// Estructura días de fuerza: Calentamiento fijo (7) → Fuerza en series por ejercicio, 1' de descanso
+//   (principal con barra 4 series + explosivo de otro grupo 3 + accesorio/core 3; una sola estación)
+//   → Híbrido largo 20-24' (30' sábado) con 2 ejercicios de core integrados. Jueves run, domingo descanso.
 // IDs: s[semana]-[día]-[bloque]-[n]  ·  días: l, ma, mi, j, v, sa, d
 // 1RM asumidos (cambiar cuando tengas datos reales):
 //   Bench 76 · Back Squat 105 · Front Squat 85 · Deadlift ~135 (ya sin techo de discos)
@@ -42,8 +43,8 @@ const week1 = [
     id: 'lun', day: 'L', name: 'Lunes', type: 'bigg',
     title: 'Push · Bench',
     subtitle: 'S1 Base · Bench Press + AMRAP de empuje',
-    duration: 44, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
-    intro: 'Bench Press + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
+    intro: 'Bench Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -55,11 +56,11 @@ const week1 = [
           { id: 's1-l-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's1-l-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's1-l-2-1', name: 'Barbell Bench Press', reps: '6 reps', target: '~50 kg', detail: '~66% 1RM (76 kg estimado). Semana de vuelta: RPE 7, 3 reps en reserva. Pausa breve en el pecho. Antes: 2 series de aproximación.' },
-          { id: 's1-l-2-2', name: 'Plyo Push Ups', reps: '6 reps', detail: 'Explosivo. Despegá las manos del piso; recepción suave.' },
-          { id: 's1-l-2-3', name: 'DB Incline Press', reps: '10 reps', target: '2 × DB 20 kg', detail: 'Banco a 30°. Bajada en 2 seg.' },
+          { id: 's1-l-2-1', name: 'Barbell Bench Press', reps: '4 × 6 reps', rest: '60 seg', target: '~50 kg', detail: '~66% 1RM (76 kg estimado). Semana de vuelta: RPE 7, 3 reps en reserva. Pausa breve en el pecho. Antes: 2 series de aproximación.' },
+          { id: 's1-l-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo. Salto largo máximo, clavá la recepción 1 seg.' },
+          { id: 's1-l-2-3', name: 'Plank Pull-Through', reps: '3 × 10/10 reps', rest: '60 seg', target: 'DB 12,5 kg', detail: 'Core. En plancha alta, pasá la mancuerna de un lado al otro sin mover la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
         exercises: [
@@ -79,8 +80,8 @@ const week1 = [
     id: 'mar', day: 'M', name: 'Martes', type: 'bigg',
     title: 'Run + Pull · Deadlift',
     subtitle: 'S1 Base · Deadlift + AMRAP A-B-C-D',
-    duration: 44, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
-    intro: 'Deadlift + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
+    intro: 'Deadlift (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -92,11 +93,11 @@ const week1 = [
           { id: 's1-ma-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's1-ma-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's1-ma-2-1', name: 'Barbell Deadlift', reps: '6 reps', target: '~90-95 kg', detail: '~70% de un 1RM estimado de 135 kg (en el gimnasio ya no hay techo de discos). RPE 7. Bajada controlada. Antes: 2 series de aproximación.' },
-          { id: 's1-ma-2-2', name: 'MB Slam', reps: '8 reps', target: 'MB 10 kg', detail: 'Explosivo. Extensión completa arriba, tirá con todo el cuerpo.' },
-          { id: 's1-ma-2-3', name: 'Chest Supported DB Row', reps: '10 reps', target: '2 × DB 22,5 kg', detail: 'Pecho en banco a 30°, pausa 1 seg arriba.' },
+          { id: 's1-ma-2-1', name: 'Barbell Deadlift', reps: '4 × 6 reps', rest: '60 seg', target: '~90-95 kg', detail: '~70% de un 1RM estimado de 135 kg (en el gimnasio ya no hay techo de discos). RPE 7. Bajada controlada. Antes: 2 series de aproximación.' },
+          { id: 's1-ma-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo. Despegá las manos del piso; recepción suave.' },
+          { id: 's1-ma-2-3', name: 'Side Plank', reps: '3 × 30 seg/lado', rest: '60 seg', detail: 'Core. Cadera alta, cuerpo en línea.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
         exercises: [
@@ -115,8 +116,8 @@ const week1 = [
     id: 'mie', day: 'X', name: 'Miércoles', type: 'bigg',
     title: 'Legs · Back Squat',
     subtitle: 'S1 Base · Back Squat + 5 rondas de piernas',
-    duration: 44, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
-    intro: 'Back Squat + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
+    intro: 'Back Squat (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -128,11 +129,11 @@ const week1 = [
           { id: 's1-mi-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's1-mi-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's1-mi-2-1', name: 'Barbell Back Squat', reps: '6 reps', target: '~70 kg', detail: '~67% 1RM (105 kg estimado). Semana de vuelta: RPE 7. Profundidad bajo paralelo. Antes: 2 series de aproximación.' },
-          { id: 's1-mi-2-2', name: 'Box Jumps (altura)', reps: '5 reps', target: 'Cajón 60-75 cm', detail: 'Explosivo. Step down para cuidar tendones.' },
-          { id: 's1-mi-2-3', name: 'Bulgarian Split Squat', reps: '8/8 reps', target: '2 × DB 12,5 kg', detail: 'Pie de atrás en el banco, torso apenas inclinado.' },
+          { id: 's1-mi-2-1', name: 'Barbell Back Squat', reps: '4 × 6 reps', rest: '60 seg', target: '~70 kg', detail: '~67% 1RM (105 kg estimado). Semana de vuelta: RPE 7. Profundidad bajo paralelo. Antes: 2 series de aproximación.' },
+          { id: 's1-mi-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo. De pie, pase de pecho con todo.' },
+          { id: 's1-mi-2-3', name: 'DB Bent Over Row', reps: '3 × 10 reps', rest: '60 seg', target: '2 × DB 20 kg', detail: 'De pie, sin banco. Torso a 45°, codos a la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: '5 rondas for time · cap 24\'',
         exercises: [
@@ -173,8 +174,8 @@ const week1 = [
     id: 'vie', day: 'V', name: 'Viernes', type: 'bigg',
     title: 'Push · Shoulder Press',
     subtitle: 'S1 Base · Shoulder Press + escalera',
-    duration: 44, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
-    intro: 'Shoulder Press + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
+    intro: 'Shoulder Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -186,11 +187,11 @@ const week1 = [
           { id: 's1-v-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's1-v-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's1-v-2-1', name: 'Barbell Shoulder Press', reps: '6 reps', target: '~30 kg', detail: '~70% 1RM (42 kg estimado). Glúteos apretados, sin arquear. Antes: 2 series de aproximación.' },
-          { id: 's1-v-2-2', name: 'MB Overhead Throw contra pared', reps: '6 reps', target: 'MB 5 kg', detail: 'Explosivo. Lanzamiento tipo line-out.' },
-          { id: 's1-v-2-3', name: 'Half-Kneeling Landmine Press', reps: '8/8 reps', target: 'Barra + 10 kg', detail: 'Rodilla de atrás en el piso, glúteo apretado. Sin landmine: half-kneeling DB press con 14-16 kg.' },
+          { id: 's1-v-2-1', name: 'Barbell Shoulder Press', reps: '4 × 6 reps', rest: '60 seg', target: '~30 kg', detail: '~70% 1RM (42 kg estimado). Glúteos apretados, sin arquear. Antes: 2 series de aproximación.' },
+          { id: 's1-v-2-2', name: 'Russian Swing', reps: '3 × 12 reps', rest: '60 seg', target: 'KB 24 kg', detail: 'Explosivo. Cadera explosiva, KB a la altura del pecho.' },
+          { id: 's1-v-2-3', name: 'DB Suitcase Hold', reps: '3 × 30 seg/lado', rest: '60 seg', target: 'DB 24 kg', detail: 'Core. Parado con una mancuerna al costado, sin inclinarte.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · escalera 2-4-6-8-10…',
         exercises: [
@@ -209,8 +210,8 @@ const week1 = [
     id: 'sab', day: 'S', name: 'Sábado', type: 'bigg',
     title: 'HYBRID · Hyrox Gym',
     subtitle: 'S1 Base · Hang Power Clean + Hyrox 5 rondas',
-    duration: 52, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
-    intro: 'Hang Power Clean + explosivo + accesorio, y un híbrido largo de 32\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 54, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
+    intro: 'Hang Power Clean (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 30\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -222,13 +223,13 @@ const week1 = [
           { id: 's1-sa-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's1-sa-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's1-sa-2-1', name: 'Barbell Hang Power Clean', reps: '5 reps', target: '~45 kg', detail: 'Rápido y limpio, codos rápidos. Antes: 2 series de aproximación.' },
-          { id: 's1-sa-2-2', name: 'Pogo Jumps', reps: '20 reps', detail: 'Explosivo. Tobillos rígidos, contacto corto.' },
-          { id: 's1-sa-2-3', name: 'SKB Single-Arm Overhead Carry', reps: '20 m/lado', target: 'KB 20 kg', detail: 'Costillas cerradas, brazo bloqueado.' },
+          { id: 's1-sa-2-1', name: 'Barbell Hang Power Clean', reps: '4 × 5 reps', rest: '60 seg', target: '~45 kg', detail: 'Rápido y limpio, codos rápidos. Antes: 2 series de aproximación.' },
+          { id: 's1-sa-2-2', name: 'MB Rotational Throw contra pared', reps: '3 × 5/5 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo. La cadera inicia el giro (golf/rugby).' },
+          { id: 's1-sa-2-3', name: 'RKC Plank', reps: '3 × 30 seg', rest: '60 seg', detail: 'Core. Plancha en antebrazos apretando glúteos y cuádriceps al máximo.' },
         ] },
-      { type: 'metcon', title: 'Hyrox Gym', duration: 32, format: '5 rondas for time · cap 30\' · core al final de cada ronda',
+      { type: 'metcon', title: 'Hyrox Gym', duration: 30, format: '5 rondas for time · cap 28\' · core al final de cada ronda',
         exercises: [
           { id: 's1-sa-3-1', name: 'Run', reps: '400 m', detail: 'Ritmo de carrera Hyrox, no sprint.' },
           { id: 's1-sa-3-2', name: 'Ski Erg', reps: '15 cal', detail: 'Tirón con cadera, no solo brazos. Sin ski: 40 seg de battle ropes con golpes dobles.' },
@@ -264,8 +265,8 @@ const week2 = [
     id: 'lun', day: 'L', name: 'Lunes', type: 'bigg',
     title: 'Push · Bench',
     subtitle: 'S2 Carga · Bench Press + 4 rondas por tiempo',
-    duration: 44, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
-    intro: 'Bench Press + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
+    intro: 'Bench Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -277,11 +278,11 @@ const week2 = [
           { id: 's2-l-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's2-l-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's2-l-2-1', name: 'Barbell Bench Press', reps: '5 reps', target: '~57,5 kg', detail: '~75% 1RM. RPE 8, 2 reps en reserva. Si S1 salió RPE ≤7, 60 kg. Antes: 2 series de aproximación.' },
-          { id: 's2-l-2-2', name: 'MB Chest Pass contra pared', reps: '8 reps', target: 'MB 6 kg', detail: 'Explosivo. De pie, pase de pecho con todo.' },
-          { id: 's2-l-2-3', name: 'Cable Fly', reps: '12 reps', target: 'Polea media', detail: 'Brazos apenas flexionados, apretá 1 seg adelante.' },
+          { id: 's2-l-2-1', name: 'Barbell Bench Press', reps: '4 × 5 reps', rest: '60 seg', target: '~57,5 kg', detail: '~75% 1RM. RPE 8, 2 reps en reserva. Si S1 salió RPE ≤7, 60 kg. Antes: 2 series de aproximación.' },
+          { id: 's2-l-2-2', name: 'Pogo Jumps', reps: '3 × 20 reps', rest: '60 seg', detail: 'Explosivo. Tobillos rígidos, contacto corto.' },
+          { id: 's2-l-2-3', name: 'Bird Dog con pausa', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. 2 seg arriba sin rotar la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: '4 rondas for time · cap 24\'',
         exercises: [
@@ -301,8 +302,8 @@ const week2 = [
     id: 'mar', day: 'M', name: 'Martes', type: 'bigg',
     title: 'Run + Pull · Row',
     subtitle: 'S2 Carga · Bent Over Row + AMRAP A-B-C-D',
-    duration: 44, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
-    intro: 'Bent Over Row + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
+    intro: 'Bent Over Row (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -314,11 +315,11 @@ const week2 = [
           { id: 's2-ma-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's2-ma-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's2-ma-2-1', name: 'Barbell Bent Over Row', reps: '6 reps', target: '~60 kg', detail: '~75% 1RM (80 kg estimado). Torso a 45°, barra al ombligo. Antes: 2 series de aproximación.' },
-          { id: 's2-ma-2-2', name: 'Russian Swing pesado', reps: '10 reps', target: 'KB 32 kg', detail: 'Explosivo. Cadera explosiva, KB a la altura del pecho.' },
-          { id: 's2-ma-2-3', name: 'Barbell Romanian Deadlift', reps: '8 reps', target: '~70 kg', detail: 'Bisagra, barra pegada a las piernas, bajada en 3 seg.' },
+          { id: 's2-ma-2-1', name: 'Barbell Bent Over Row', reps: '4 × 6 reps', rest: '60 seg', target: '~60 kg', detail: '~75% 1RM (80 kg estimado). Torso a 45°, barra al ombligo. Antes: 2 series de aproximación.' },
+          { id: 's2-ma-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo. Pase de pecho con todo.' },
+          { id: 's2-ma-2-3', name: 'Plank Pull-Through', reps: '3 × 10/10 reps', rest: '60 seg', target: 'DB 15 kg', detail: 'Core. Cadera quieta.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
         exercises: [
@@ -337,8 +338,8 @@ const week2 = [
     id: 'mie', day: 'X', name: 'Miércoles', type: 'bigg',
     title: 'Legs · Hip Thrust',
     subtitle: 'S2 Carga · Hip Thrust + AMRAP de piernas',
-    duration: 44, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
-    intro: 'Hip Thrust + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
+    intro: 'Hip Thrust (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -350,11 +351,11 @@ const week2 = [
           { id: 's2-mi-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's2-mi-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's2-mi-2-1', name: 'Barbell Hip Thrust', reps: '8 reps', target: '~80-90 kg', detail: 'Espalda en el banco, pausa 1 seg arriba. RPE 8: elegí la carga que te deje 2 reps en reserva. Antes: 2 series de aproximación.' },
-          { id: 's2-mi-2-2', name: 'Broad Jump', reps: '4 reps', detail: 'Explosivo. Salto largo máximo, clavá la recepción 1 seg.' },
-          { id: 's2-mi-2-3', name: 'Single-Leg RDL', reps: '8/8 reps', target: 'DB 20 kg', detail: 'Cadera cuadrada, espalda neutra.' },
+          { id: 's2-mi-2-1', name: 'Barbell Hip Thrust', reps: '4 × 8 reps', rest: '60 seg', target: '~80-90 kg', detail: 'Espalda en el banco, pausa 1 seg arriba. RPE 8: elegí la carga que te deje 2 reps en reserva. Antes: 2 series de aproximación.' },
+          { id: 's2-mi-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo. Máxima altura.' },
+          { id: 's2-mi-2-3', name: 'Half-Kneeling DB Press', reps: '3 × 8/8 reps', rest: '60 seg', target: 'DB 14 kg', detail: 'Rodilla de atrás en el piso, glúteo apretado, sin arquear.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
         exercises: [
@@ -397,8 +398,8 @@ const week2 = [
     id: 'vie', day: 'V', name: 'Viernes', type: 'bigg',
     title: 'Push · Push Press',
     subtitle: 'S2 Carga · Push Press + AMRAP overhead',
-    duration: 44, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
-    intro: 'Push Press + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
+    intro: 'Push Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -410,11 +411,11 @@ const week2 = [
           { id: 's2-v-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's2-v-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's2-v-2-1', name: 'Barbell Push Press', reps: '5 reps', target: '~40 kg', detail: '~77% 1RM push press (52 kg estimado). Dip corto, drive explosivo. Antes: 2 series de aproximación.' },
-          { id: 's2-v-2-2', name: 'MB Rotational Throw contra pared', reps: '5/5 reps', target: 'MB 6 kg', detail: 'Explosivo. La cadera inicia el giro (golf/rugby).' },
-          { id: 's2-v-2-3', name: 'Arnold Press', reps: '10 reps', target: '2 × DB 12,5 kg', detail: 'Sentado, rotá las palmas al subir.' },
+          { id: 's2-v-2-1', name: 'Barbell Push Press', reps: '4 × 5 reps', rest: '60 seg', target: '~40 kg', detail: '~77% 1RM push press (52 kg estimado). Dip corto, drive explosivo. Antes: 2 series de aproximación.' },
+          { id: 's2-v-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo. Clavá la recepción.' },
+          { id: 's2-v-2-3', name: 'KB Gorilla Row', reps: '3 × 10/10 reps', rest: '60 seg', target: '2 × KB 20 kg', detail: 'Bisagra, remá alternando sin rotar el torso.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
         exercises: [
@@ -433,8 +434,8 @@ const week2 = [
     id: 'sab', day: 'S', name: 'Sábado', type: 'bigg',
     title: 'HYBRID · Hyrox Gym',
     subtitle: 'S2 Carga · Front Rack Lunges + Hyrox 4 rondas',
-    duration: 52, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
-    intro: 'Front Rack Lunges + explosivo + accesorio, y un híbrido largo de 32\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 54, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
+    intro: 'Front Rack Lunges (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 30\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -446,13 +447,13 @@ const week2 = [
           { id: 's2-sa-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's2-sa-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's2-sa-2-1', name: 'Barbell Front Rack Lunges', reps: '6/6 reps', target: '~45 kg', detail: 'Codos altos, rodilla roza el piso. Antes: 2 series de aproximación.' },
-          { id: 's2-sa-2-2', name: 'Depth Drops', reps: '5 reps', target: 'Cajón 40-50 cm', detail: 'Explosivo. Bajá y clavá la caída en media sentadilla, 2 seg quieto.' },
-          { id: 's2-sa-2-3', name: 'DB Suitcase Carry', reps: '30 m/lado', target: 'DB 24 kg', detail: 'Sin inclinarte hacia el lado del peso.' },
+          { id: 's2-sa-2-1', name: 'Barbell Front Rack Lunges', reps: '4 × 6/6 reps', rest: '60 seg', target: '~45 kg', detail: 'Codos altos, rodilla roza el piso. Antes: 2 series de aproximación.' },
+          { id: 's2-sa-2-2', name: 'MB Slam', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 10 kg', detail: 'Explosivo. Extensión completa arriba.' },
+          { id: 's2-sa-2-3', name: 'DB Suitcase Hold', reps: '3 × 30 seg/lado', rest: '60 seg', target: 'DB 26 kg', detail: 'Core. Sin inclinarte.' },
         ] },
-      { type: 'metcon', title: 'Hyrox Gym', duration: 32, format: '4 rondas for time · cap 30\' · core al final de cada ronda',
+      { type: 'metcon', title: 'Hyrox Gym', duration: 30, format: '4 rondas for time · cap 28\' · core al final de cada ronda',
         exercises: [
           { id: 's2-sa-3-1', name: 'Run', reps: '500 m', detail: 'Ritmo de carrera Hyrox.' },
           { id: 's2-sa-3-2', name: 'Remo (ergómetro)', reps: '400 m', detail: '~1:55-2:05/500 m.' },
@@ -488,8 +489,8 @@ const week3 = [
     id: 'lun', day: 'L', name: 'Lunes', type: 'bigg',
     title: 'Push · Bench',
     subtitle: 'S3 Pico · Bench pesado + rondas descendentes',
-    duration: 44, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
-    intro: 'Bench Press + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
+    intro: 'Bench Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -501,11 +502,11 @@ const week3 = [
           { id: 's3-l-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's3-l-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's3-l-2-1', name: 'Barbell Bench Press', reps: '4 reps', target: '~62,5 kg', detail: '~82% 1RM. RPE 8,5-9, 1 rep en reserva. Si la última ronda sale lenta, bajá 2,5 kg. Antes: 2 series de aproximación.' },
-          { id: 's3-l-2-2', name: 'Plyo Push Ups', reps: '6 reps', detail: 'Explosivo. Máxima altura, recepción con codos suaves.' },
-          { id: 's3-l-2-3', name: 'Close-Grip Bench Press', reps: '8 reps', target: '~45 kg', detail: 'Manos al ancho de hombros, codos pegados.' },
+          { id: 's3-l-2-1', name: 'Barbell Bench Press', reps: '4 × 4 reps', rest: '60 seg', target: '~62,5 kg', detail: '~82% 1RM. RPE 8,5-9, 1 rep en reserva. Si la última ronda sale lenta, bajá 2,5 kg. Antes: 2 series de aproximación.' },
+          { id: 's3-l-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo. Máxima distancia.' },
+          { id: 's3-l-2-3', name: 'DB Bent Over Row', reps: '3 × 10 reps', rest: '60 seg', target: '2 × DB 22,5 kg', detail: 'De pie, sin banco. Pausa 1 seg arriba.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: '6 rondas descendentes 14-12-10-8-6-4 · cap 24\'',
         exercises: [
@@ -524,8 +525,8 @@ const week3 = [
     id: 'mar', day: 'M', name: 'Martes', type: 'bigg',
     title: 'Run + Pull · Deadlift',
     subtitle: 'S3 Pico · Deadlift pesado + AMRAP A-B-C-D',
-    duration: 44, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
-    intro: 'Deadlift + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
+    intro: 'Deadlift (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -537,11 +538,11 @@ const week3 = [
           { id: 's3-ma-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's3-ma-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's3-ma-2-1', name: 'Barbell Deadlift', reps: '4 reps', target: '~110 kg', detail: '~82% de un 1RM estimado de 135 kg. RPE 8,5. Si S1 se movió muy rápido, 115 kg. Antes: 2 series de aproximación.' },
-          { id: 's3-ma-2-2', name: 'Broad Jump', reps: '4 reps', detail: 'Explosivo. Clavá la recepción, caminá de vuelta.' },
-          { id: 's3-ma-2-3', name: 'Pendlay Row', reps: '6 reps', target: '~60 kg', detail: 'Desde el piso cada rep, explosivo.' },
+          { id: 's3-ma-2-1', name: 'Barbell Deadlift', reps: '4 × 4 reps', rest: '60 seg', target: '~110 kg', detail: '~82% de un 1RM estimado de 135 kg. RPE 8,5. Si S1 se movió muy rápido, 115 kg. Antes: 2 series de aproximación.' },
+          { id: 's3-ma-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo. Máxima altura.' },
+          { id: 's3-ma-2-3', name: 'RKC Plank', reps: '3 × 30 seg', rest: '60 seg', detail: 'Core. Tensión máxima.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
         exercises: [
@@ -560,8 +561,8 @@ const week3 = [
     id: 'mie', day: 'X', name: 'Miércoles', type: 'bigg',
     title: 'Legs · Front Squat',
     subtitle: 'S3 Pico · Front Squat + AMRAP de piernas',
-    duration: 44, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
-    intro: 'Front Squat + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
+    intro: 'Front Squat (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -573,11 +574,11 @@ const week3 = [
           { id: 's3-mi-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's3-mi-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's3-mi-2-1', name: 'Barbell Front Squat', reps: '4 reps', target: '~67,5 kg', detail: '~80% 1RM (85 kg estimado). Codos altos, RPE 8,5. Antes: 2 series de aproximación.' },
-          { id: 's3-mi-2-2', name: 'Box Jumps (altura máx)', reps: '5 reps', target: 'Cajón 75 cm', detail: 'Explosivo. Step down para cuidar tendones.' },
-          { id: 's3-mi-2-3', name: 'Barbell Hip Thrust', reps: '10 reps', target: '~80 kg', detail: 'Pausa 1 seg arriba.' },
+          { id: 's3-mi-2-1', name: 'Barbell Front Squat', reps: '4 × 4 reps', rest: '60 seg', target: '~67,5 kg', detail: '~80% 1RM (85 kg estimado). Codos altos, RPE 8,5. Antes: 2 series de aproximación.' },
+          { id: 's3-mi-2-2', name: 'MB Overhead Throw contra pared', reps: '3 × 6 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo. Lanzamiento tipo line-out.' },
+          { id: 's3-mi-2-3', name: 'Side Plank', reps: '3 × 40 seg/lado', rest: '60 seg', detail: 'Core. Cadera alta.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
         exercises: [
@@ -619,8 +620,8 @@ const week3 = [
     id: 'vie', day: 'V', name: 'Viernes', type: 'bigg',
     title: 'Push · Strict Press',
     subtitle: 'S3 Pico · Strict Press + escalera',
-    duration: 44, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
-    intro: 'Strict Press + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 48, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
+    intro: 'Strict Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -632,11 +633,11 @@ const week3 = [
           { id: 's3-v-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's3-v-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's3-v-2-1', name: 'Barbell Shoulder Press', reps: '4 reps', target: '~34 kg', detail: '~80% 1RM (42 kg estimado). Glúteos apretados, sin inclinarte atrás. Si sale RPE ≤7, 35-36 kg. Antes: 2 series de aproximación.' },
-          { id: 's3-v-2-2', name: 'MB Overhead Throw contra pared', reps: '6 reps', target: 'MB 5 kg', detail: 'Explosivo. Desde los pies.' },
-          { id: 's3-v-2-3', name: 'Chin Ups', reps: '6-8 reps', detail: 'Supinas. Si salen fáciles, con 5 kg de lastre.' },
+          { id: 's3-v-2-1', name: 'Barbell Shoulder Press', reps: '4 × 4 reps', rest: '60 seg', target: '~34 kg', detail: '~80% 1RM (42 kg estimado). Glúteos apretados, sin inclinarte atrás. Si sale RPE ≤7, 35-36 kg. Antes: 2 series de aproximación.' },
+          { id: 's3-v-2-2', name: 'Pogo Jumps', reps: '3 × 20 reps', rest: '60 seg', detail: 'Explosivo. Contacto corto.' },
+          { id: 's3-v-2-3', name: 'KB Gorilla Row', reps: '3 × 10/10 reps', rest: '60 seg', target: '2 × KB 24 kg', detail: 'Sin rotar el torso.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · escalera 2-4-6-8-10…',
         exercises: [
@@ -655,8 +656,8 @@ const week3 = [
     id: 'sab', day: 'S', name: 'Sábado', type: 'bigg',
     title: 'HYBRID · Hyrox Gym',
     subtitle: 'S3 Pico · Clean & Jerk + Hyrox 5 rondas',
-    duration: 52, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
-    intro: 'Clean & Jerk + explosivo + accesorio, y un híbrido largo de 32\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 54, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
+    intro: 'Clean & Jerk (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 30\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -668,13 +669,13 @@ const week3 = [
           { id: 's3-sa-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's3-sa-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's3-sa-2-1', name: 'Barbell Clean & Jerk', reps: '3 reps', target: '~50 kg', detail: 'Power clean + push jerk. Toque y vuelta. Antes: 2 series de aproximación.' },
-          { id: 's3-sa-2-2', name: 'Lateral Bounds', reps: '5/5 reps', detail: 'Explosivo. Clavá la recepción 1 seg.' },
-          { id: 's3-sa-2-3', name: 'DB Front Rack Carry', reps: '30 m', target: '2 × DB 20 kg', detail: 'Codos altos, costillas cerradas.' },
+          { id: 's3-sa-2-1', name: 'Barbell Clean & Jerk', reps: '4 × 3 reps', rest: '60 seg', target: '~50 kg', detail: 'Power clean + push jerk. Toque y vuelta. Antes: 2 series de aproximación.' },
+          { id: 's3-sa-2-2', name: 'MB Rotational Throw contra pared', reps: '3 × 5/5 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo.' },
+          { id: 's3-sa-2-3', name: 'Bird Dog con pausa', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. 2 seg arriba.' },
         ] },
-      { type: 'metcon', title: 'Hyrox Gym', duration: 32, format: '5 rondas for time · cap 30\' · core al final de cada ronda',
+      { type: 'metcon', title: 'Hyrox Gym', duration: 30, format: '5 rondas for time · cap 28\' · core al final de cada ronda',
         exercises: [
           { id: 's3-sa-3-1', name: 'Run', reps: '400 m', detail: 'Ritmo de carrera Hyrox.' },
           { id: 's3-sa-3-2', name: 'Ski Erg', reps: '15 cal', detail: 'Sin ski: 40 seg de battle ropes con golpes dobles.' },
@@ -711,8 +712,8 @@ const week4 = [
     id: 'lun', day: 'L', name: 'Lunes', type: 'bigg',
     title: 'Push · Bench',
     subtitle: 'S4 Reset · Bench velocidad + AMRAP 20',
-    duration: 40, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
-    intro: 'Bench Press + explosivo + accesorio, y un híbrido largo de 20\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 42, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80',
+    intro: 'Bench Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 20\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -724,11 +725,11 @@ const week4 = [
           { id: 's4-l-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's4-l-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's4-l-2-1', name: 'Barbell Bench Press', reps: '5 reps', target: '~50 kg', detail: '~65% 1RM, velocidad máxima en cada rep. RPE 6-7. Antes: 2 series de aproximación.' },
-          { id: 's4-l-2-2', name: 'Clap Push Ups', reps: '5 reps', detail: 'Explosivo. Aplauso y recepción suave.' },
-          { id: 's4-l-2-3', name: 'Cable Face Pull', reps: '15 reps', target: 'Polea alta, soga', detail: 'Codos altos, rotación externa al final.' },
+          { id: 's4-l-2-1', name: 'Barbell Bench Press', reps: '3 × 5 reps', rest: '60 seg', target: '~50 kg', detail: '~65% 1RM, velocidad máxima en cada rep. RPE 6-7. Antes: 2 series de aproximación.' },
+          { id: 's4-l-2-2', name: 'Pogo Jumps', reps: '3 × 15 reps', rest: '60 seg', detail: 'Explosivo. Liviano y rápido.' },
+          { id: 's4-l-2-3', name: 'Dead Bug lento', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. Lumbar pegada, exhalá al estirar.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 20, format: 'AMRAP 20\'',
         exercises: [
@@ -747,8 +748,8 @@ const week4 = [
     id: 'mar', day: 'M', name: 'Martes', type: 'bigg',
     title: 'Run + Pull · Row',
     subtitle: 'S4 Reset · Bent Over Row + AMRAP A-B-C-D',
-    duration: 44, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
-    intro: 'Bent Over Row + explosivo + accesorio, y un híbrido largo de 24\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 46, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80',
+    intro: 'Bent Over Row (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 24\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -760,11 +761,11 @@ const week4 = [
           { id: 's4-ma-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's4-ma-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's4-ma-2-1', name: 'Barbell Bent Over Row', reps: '8 reps', target: '~55 kg', detail: '~68% 1RM. Control total, pausa 1 seg en el abdomen. Antes: 2 series de aproximación.' },
-          { id: 's4-ma-2-2', name: 'MB Slam', reps: '8 reps', target: 'MB 10 kg', detail: 'Explosivo.' },
-          { id: 's4-ma-2-3', name: 'Single-Arm Cable Row', reps: '12/12 reps', target: 'Polea media', detail: 'Rotación leve del torso al final del tirón.' },
+          { id: 's4-ma-2-1', name: 'Barbell Bent Over Row', reps: '3 × 8 reps', rest: '60 seg', target: '~55 kg', detail: '~68% 1RM. Control total, pausa 1 seg en el abdomen. Antes: 2 series de aproximación.' },
+          { id: 's4-ma-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo.' },
+          { id: 's4-ma-2-3', name: 'Plank Reach', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. En plancha alta, estirá un brazo adelante sin mover la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
         exercises: [
@@ -783,8 +784,8 @@ const week4 = [
     id: 'mie', day: 'X', name: 'Miércoles', type: 'bigg',
     title: 'Legs · Back Squat',
     subtitle: 'S4 Reset · Back Squat liviano + 4 rondas',
-    duration: 42, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
-    intro: 'Back Squat + explosivo + accesorio, y un híbrido largo de 22\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 44, image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80',
+    intro: 'Back Squat (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 22\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -796,11 +797,11 @@ const week4 = [
           { id: 's4-mi-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's4-mi-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's4-mi-2-1', name: 'Barbell Back Squat', reps: '5 reps', target: '~70 kg', detail: '~67% 1RM, velocidad en la subida. RPE 6-7. Antes: 2 series de aproximación.' },
-          { id: 's4-mi-2-2', name: 'Broad Jump', reps: '4 reps', detail: 'Explosivo.' },
-          { id: 's4-mi-2-3', name: 'Leg Curl (máquina)', reps: '12 reps', detail: 'Bajada en 3 seg.' },
+          { id: 's4-mi-2-1', name: 'Barbell Back Squat', reps: '3 × 5 reps', rest: '60 seg', target: '~70 kg', detail: '~67% 1RM, velocidad en la subida. RPE 6-7. Antes: 2 series de aproximación.' },
+          { id: 's4-mi-2-2', name: 'Plyo Push Ups', reps: '3 × 5 reps', rest: '60 seg', detail: 'Explosivo.' },
+          { id: 's4-mi-2-3', name: 'Half-Kneeling DB Press', reps: '3 × 8/8 reps', rest: '60 seg', target: 'DB 12 kg', detail: 'Glúteo apretado.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 22, format: '4 rondas for time · cap 22\'',
         exercises: [
@@ -842,8 +843,8 @@ const week4 = [
     id: 'vie', day: 'V', name: 'Viernes', type: 'bigg',
     title: 'Push · Push Press',
     subtitle: 'S4 Reset · Push Press velocidad + escalera',
-    duration: 40, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
-    intro: 'Push Press + explosivo + accesorio, y un híbrido largo de 20\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    duration: 42, image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
+    intro: 'Push Press (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 20\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -855,11 +856,11 @@ const week4 = [
           { id: 's4-v-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's4-v-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's4-v-2-1', name: 'Barbell Push Press', reps: '5 reps', target: '~37,5 kg', detail: '~72% 1RM, velocidad. RPE 7. Antes: 2 series de aproximación.' },
-          { id: 's4-v-2-2', name: 'MB Rotational Throw contra pared', reps: '5/5 reps', target: 'MB 6 kg', detail: 'Explosivo.' },
-          { id: 's4-v-2-3', name: 'DB Lateral Raises', reps: '15 reps', target: '2 × DB 7 kg', detail: 'Bajada en 3 seg.' },
+          { id: 's4-v-2-1', name: 'Barbell Push Press', reps: '3 × 5 reps', rest: '60 seg', target: '~37,5 kg', detail: '~72% 1RM, velocidad. RPE 7. Antes: 2 series de aproximación.' },
+          { id: 's4-v-2-2', name: 'Broad Jump', reps: '3 × 3 reps', rest: '60 seg', detail: 'Explosivo.' },
+          { id: 's4-v-2-3', name: 'Dead Bug lento', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 20, format: 'AMRAP 20\' · escalera 2-4-6-8-10…',
         exercises: [
@@ -878,7 +879,7 @@ const week4 = [
     title: 'HYBRID · Hyrox Benchmark',
     subtitle: 'S4 · Benchmark Hyrox Gym (registrá el tiempo)',
     duration: 52, image: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80',
-    intro: 'Hang Power Clean + explosivo + accesorio, y un híbrido largo de 32\' con core integrado. Versión SportClub. Objetivo: ≥300 kcal (Garmin): densidad alta, descansos mínimos.',
+    intro: 'Hang Power Clean (series con 1\' de descanso) + explosivo + accesorio/core, y un híbrido largo de 30\' con core integrado. Versión SportClub: la fuerza usa una sola estación. Objetivo: ≥300 kcal (Garmin): densidad alta en el híbrido.',
     blocks: [
       { type: 'warmup', title: 'Calentamiento', duration: 8, format: 'Movilidad fija · 7 ejercicios',
         exercises: [
@@ -890,13 +891,13 @@ const week4 = [
           { id: 's4-sa-w-6', name: 'Extensión de isquios', reps: '10 reps', target: 'Desde cuclillas tomando las puntas de los pies, estirá las rodillas sin soltar.' },
           { id: 's4-sa-w-7', name: 'Movimiento de espalda', reps: '10 reps', target: 'Rotaciones y extensiones torácicas controladas, sin dolor.' },
         ] },
-      { type: 'strength', title: 'Fuerza', duration: 12, format: '4 rondas · cada 3\' · principal → explosivo → accesorio',
+      { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
-          { id: 's4-sa-2-1', name: 'Barbell Hang Power Clean', reps: '5 reps', target: '~45 kg', detail: 'Rápido y limpio, sin fatigar para el benchmark. Antes: 2 series de aproximación.' },
-          { id: 's4-sa-2-2', name: 'Rotational Jump 90°', reps: '4/4 reps', detail: 'Explosivo. Recepción suave y estable.' },
-          { id: 's4-sa-2-3', name: 'SKB Single-Arm Overhead Carry', reps: '15 m/lado', target: 'KB 20 kg', detail: 'Costillas cerradas.' },
+          { id: 's4-sa-2-1', name: 'Barbell Hang Power Clean', reps: '3 × 5 reps', rest: '60 seg', target: '~45 kg', detail: 'Rápido y limpio, sin fatigar para el benchmark. Antes: 2 series de aproximación.' },
+          { id: 's4-sa-2-2', name: 'MB Slam', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 10 kg', detail: 'Explosivo.' },
+          { id: 's4-sa-2-3', name: 'Plank Reach', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core.' },
         ] },
-      { type: 'metcon', title: 'Hyrox Gym Benchmark', duration: 32, format: 'For time · 7 × (Run 400 m + estación) · cap 30\' · core entre estaciones',
+      { type: 'metcon', title: 'Hyrox Gym Benchmark', duration: 30, format: 'For time · 7 × (Run 400 m + estación) · cap 28\' · core entre estaciones',
         exercises: [
           { id: 's4-sa-3-1', name: 'Run', reps: '7 × 400 m', detail: 'Antes de cada estación. Anotá el tiempo total.' },
           { id: 's4-sa-3-2', name: 'Ski Erg', reps: '500 m', detail: 'Estación 1. Sin ski: 600 m de remo.' },

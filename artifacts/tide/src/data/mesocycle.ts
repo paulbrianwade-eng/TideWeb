@@ -19,6 +19,7 @@ export const MESO_START_LABEL = (() => {
 interface SourceExercise {
   name: string;
   reps?: string;
+  rest?: string;
   target?: string;
   detail?: string;
 }
@@ -177,11 +178,15 @@ const formatBlock = (source: SourceBlock): Pick<
   };
 };
 
-const prescription = (exercise: SourceExercise): ExercisePrescription => {
+const prescription = (exercise: SourceExercise, blockType: string): ExercisePrescription => {
   const ordered = /^([A-Z]\d?)\s*[·:]\s*(.+)$/i.exec(exercise.reps ?? '');
+  // En Fuerza, "4 × 6 reps" = 4 series de 6: series por ejercicio con su descanso.
+  const straight = blockType === 'strength' ? /^(\d+)\s*[×x]\s*(.+)$/.exec(exercise.reps ?? '') : null;
   return {
     exerciseId: exercise.name,
-    ...(ordered ? { order: ordered[1], reps: ordered[2] } : exercise.reps ? { reps: exercise.reps } : {}),
+    ...(straight ? { sets: Number(straight[1]), reps: straight[2] }
+      : ordered ? { order: ordered[1], reps: ordered[2] } : exercise.reps ? { reps: exercise.reps } : {}),
+    ...(exercise.rest ? { rest: exercise.rest } : {}),
     ...(exercise.target ? { load: exercise.target } : {}),
     ...(exercise.detail ? { instructions: exercise.detail } : {}),
   };
@@ -223,7 +228,7 @@ const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workou
       minutes,
       duration: `${minutes} min`,
       ...formatBlock(block),
-      items: block.exercises.map(prescription),
+      items: block.exercises.map(exercise => prescription(exercise, block.type)),
     };
   });
   const isRest = source.type === 'rest';
