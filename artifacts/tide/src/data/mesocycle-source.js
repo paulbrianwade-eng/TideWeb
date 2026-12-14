@@ -12,7 +12,7 @@
 //   máquina que puede faltar en la sede trae su alternativa en el detalle.
 //
 // Estructura días de fuerza: Calentamiento fijo (7) → Fuerza en series por ejercicio, 1' de descanso
-//   (principal con barra 4 series + explosivo de otro grupo 3 + accesorio/core 3; una sola estación)
+//   (principal con barra 4 series + explosivo del mismo patrón 3 + accesorio/core de otro grupo 3; una sola estación)
 //   → Híbrido largo 20-24' (30' sábado) con 2 ejercicios de core integrados. Jueves run, domingo descanso.
 // IDs: s[semana]-[día]-[bloque]-[n]  ·  días: l, ma, mi, j, v, sa, d
 // 1RM asumidos (cambiar cuando tengas datos reales):
@@ -59,7 +59,7 @@ const week1 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's1-l-2-1', name: 'Barbell Bench Press', reps: '4 × 6 reps', rest: '60 seg', target: '~50 kg', detail: '~66% 1RM (76 kg estimado). Semana de vuelta: RPE 7, 3 reps en reserva. Pausa breve en el pecho. Antes: 2 series de aproximación.' },
-          { id: 's1-l-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo. Salto largo máximo, clavá la recepción 1 seg.' },
+          { id: 's1-l-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo, contraste del bench. Despegá las manos del piso; recepción suave.' },
           { id: 's1-l-2-3', name: 'Plank Pull-Through', reps: '3 × 10/10 reps', rest: '60 seg', target: 'DB 12,5 kg', detail: 'Core. En plancha alta, pasá la mancuerna de un lado al otro sin mover la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
@@ -96,7 +96,7 @@ const week1 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's1-ma-2-1', name: 'Barbell Deadlift', reps: '4 × 6 reps', rest: '60 seg', target: '~90-95 kg', detail: '~70% de un 1RM estimado de 135 kg (en el gimnasio ya no hay techo de discos). RPE 7. Bajada controlada. Antes: 2 series de aproximación.' },
-          { id: 's1-ma-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo. Despegá las manos del piso; recepción suave.' },
+          { id: 's1-ma-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo, contraste del deadlift (extensión de cadera). Salto largo máximo, clavá la recepción 1 seg.' },
           { id: 's1-ma-2-3', name: 'Side Plank', reps: '3 × 30 seg/lado', rest: '60 seg', detail: 'Core. Cadera alta, cuerpo en línea.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
@@ -132,7 +132,7 @@ const week1 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's1-mi-2-1', name: 'Barbell Back Squat', reps: '4 × 6 reps', rest: '60 seg', target: '~70 kg', detail: '~67% 1RM (105 kg estimado). Semana de vuelta: RPE 7. Profundidad bajo paralelo. Antes: 2 series de aproximación.' },
-          { id: 's1-mi-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo. De pie, pase de pecho con todo.' },
+          { id: 's1-mi-2-2', name: 'Jump Squats', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo, contraste de la sentadilla. Sin peso, máxima altura, aterrizá suave.' },
           { id: 's1-mi-2-3', name: 'DB Bent Over Row', reps: '3 × 10 reps', rest: '60 seg', target: '2 × DB 20 kg', detail: 'De pie, sin banco. Torso a 45°, codos a la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: '5 rondas for time · cap 24\'',
@@ -190,7 +190,7 @@ const week1 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's1-v-2-1', name: 'Barbell Shoulder Press', reps: '4 × 6 reps', rest: '60 seg', target: '~30 kg', detail: '~70% 1RM (42 kg estimado). Glúteos apretados, sin arquear. Antes: 2 series de aproximación.' },
-          { id: 's1-v-2-2', name: 'Russian Swing', reps: '3 × 12 reps', rest: '60 seg', target: 'KB 24 kg', detail: 'Explosivo. Cadera explosiva, KB a la altura del pecho.' },
+          { id: 's1-v-2-2', name: 'MB Overhead Throw contra pared', reps: '3 × 6 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo, contraste del press. Lanzamiento por encima de la cabeza tipo line-out.' },
           { id: 's1-v-2-3', name: 'DB Suitcase Hold', reps: '3 × 30 seg/lado', rest: '60 seg', target: 'DB 24 kg', detail: 'Core. Parado con una mancuerna al costado, sin inclinarte.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · escalera 2-4-6-8-10…',
@@ -226,7 +226,7 @@ const week1 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's1-sa-2-1', name: 'Barbell Hang Power Clean', reps: '4 × 5 reps', rest: '60 seg', target: '~45 kg', detail: 'Rápido y limpio, codos rápidos. Antes: 2 series de aproximación.' },
-          { id: 's1-sa-2-2', name: 'MB Rotational Throw contra pared', reps: '3 × 5/5 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo. La cadera inicia el giro (golf/rugby).' },
+          { id: 's1-sa-2-2', name: 'Vertical Jump', reps: '3 × 5 reps', rest: '60 seg', detail: 'Explosivo, contraste de la cargada (triple extensión). Salto vertical máximo, recepción suave.' },
           { id: 's1-sa-2-3', name: 'RKC Plank', reps: '3 × 30 seg', rest: '60 seg', detail: 'Core. Plancha en antebrazos apretando glúteos y cuádriceps al máximo.' },
         ] },
       { type: 'metcon', title: 'Hyrox Gym', duration: 30, format: '5 rondas for time · cap 28\' · core al final de cada ronda',
@@ -281,7 +281,7 @@ const week2 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's2-l-2-1', name: 'Barbell Bench Press', reps: '4 × 5 reps', rest: '60 seg', target: '~57,5 kg', detail: '~75% 1RM. RPE 8, 2 reps en reserva. Si S1 salió RPE ≤7, 60 kg. Antes: 2 series de aproximación.' },
-          { id: 's2-l-2-2', name: 'Pogo Jumps', reps: '3 × 20 reps', rest: '60 seg', detail: 'Explosivo. Tobillos rígidos, contacto corto.' },
+          { id: 's2-l-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo, contraste del bench. Pase de pecho con todo.' },
           { id: 's2-l-2-3', name: 'Bird Dog con pausa', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. 2 seg arriba sin rotar la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: '4 rondas for time · cap 24\'',
@@ -318,7 +318,7 @@ const week2 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's2-ma-2-1', name: 'Barbell Bent Over Row', reps: '4 × 6 reps', rest: '60 seg', target: '~60 kg', detail: '~75% 1RM (80 kg estimado). Torso a 45°, barra al ombligo. Antes: 2 series de aproximación.' },
-          { id: 's2-ma-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo. Pase de pecho con todo.' },
+          { id: 's2-ma-2-2', name: 'MB Slam', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 10 kg', detail: 'Explosivo, contraste del remo (tirón). Extensión completa arriba y tirá con dorsales.' },
           { id: 's2-ma-2-3', name: 'Plank Pull-Through', reps: '3 × 10/10 reps', rest: '60 seg', target: 'DB 15 kg', detail: 'Core. Cadera quieta.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
@@ -354,7 +354,7 @@ const week2 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's2-mi-2-1', name: 'Barbell Hip Thrust', reps: '4 × 8 reps', rest: '60 seg', target: '~80-90 kg', detail: 'Espalda en el banco, pausa 1 seg arriba. RPE 8: elegí la carga que te deje 2 reps en reserva. Antes: 2 series de aproximación.' },
-          { id: 's2-mi-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo. Máxima altura.' },
+          { id: 's2-mi-2-2', name: 'Russian Swing', reps: '3 × 12 reps', rest: '60 seg', target: 'KB 24 kg', detail: 'Explosivo, contraste del hip thrust (extensión de cadera). KB a la altura del pecho.' },
           { id: 's2-mi-2-3', name: 'Half-Kneeling DB Press', reps: '3 × 8/8 reps', rest: '60 seg', target: 'DB 14 kg', detail: 'Rodilla de atrás en el piso, glúteo apretado, sin arquear.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
@@ -414,7 +414,7 @@ const week2 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's2-v-2-1', name: 'Barbell Push Press', reps: '4 × 5 reps', rest: '60 seg', target: '~40 kg', detail: '~77% 1RM push press (52 kg estimado). Dip corto, drive explosivo. Antes: 2 series de aproximación.' },
-          { id: 's2-v-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo. Clavá la recepción.' },
+          { id: 's2-v-2-2', name: 'MB Overhead Throw contra pared', reps: '3 × 6 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo, contraste del push press. Dip corto y lanzá con piernas.' },
           { id: 's2-v-2-3', name: 'KB Gorilla Row', reps: '3 × 10/10 reps', rest: '60 seg', target: '2 × KB 20 kg', detail: 'Bisagra, remá alternando sin rotar el torso.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
@@ -450,7 +450,7 @@ const week2 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's2-sa-2-1', name: 'Barbell Front Rack Lunges', reps: '4 × 6/6 reps', rest: '60 seg', target: '~45 kg', detail: 'Codos altos, rodilla roza el piso. Antes: 2 series de aproximación.' },
-          { id: 's2-sa-2-2', name: 'MB Slam', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 10 kg', detail: 'Explosivo. Extensión completa arriba.' },
+          { id: 's2-sa-2-2', name: 'Split Jumps', reps: '3 × 4/4 reps', rest: '60 seg', detail: 'Explosivo, contraste de las estocadas. Cambiá de pierna en el aire, recepción estable.' },
           { id: 's2-sa-2-3', name: 'DB Suitcase Hold', reps: '3 × 30 seg/lado', rest: '60 seg', target: 'DB 26 kg', detail: 'Core. Sin inclinarte.' },
         ] },
       { type: 'metcon', title: 'Hyrox Gym', duration: 30, format: '4 rondas for time · cap 28\' · core al final de cada ronda',
@@ -505,7 +505,7 @@ const week3 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's3-l-2-1', name: 'Barbell Bench Press', reps: '4 × 4 reps', rest: '60 seg', target: '~62,5 kg', detail: '~82% 1RM. RPE 8,5-9, 1 rep en reserva. Si la última ronda sale lenta, bajá 2,5 kg. Antes: 2 series de aproximación.' },
-          { id: 's3-l-2-2', name: 'Broad Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo. Máxima distancia.' },
+          { id: 's3-l-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo, contraste del bench. Máxima altura.' },
           { id: 's3-l-2-3', name: 'DB Bent Over Row', reps: '3 × 10 reps', rest: '60 seg', target: '2 × DB 22,5 kg', detail: 'De pie, sin banco. Pausa 1 seg arriba.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: '6 rondas descendentes 14-12-10-8-6-4 · cap 24\'',
@@ -541,7 +541,7 @@ const week3 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's3-ma-2-1', name: 'Barbell Deadlift', reps: '4 × 4 reps', rest: '60 seg', target: '~110 kg', detail: '~82% de un 1RM estimado de 135 kg. RPE 8,5. Si S1 se movió muy rápido, 115 kg. Antes: 2 series de aproximación.' },
-          { id: 's3-ma-2-2', name: 'Plyo Push Ups', reps: '3 × 6 reps', rest: '60 seg', detail: 'Explosivo. Máxima altura.' },
+          { id: 's3-ma-2-2', name: 'Russian Swing pesado', reps: '3 × 10 reps', rest: '60 seg', target: 'KB 32 kg', detail: 'Explosivo, contraste del deadlift. Cadera explosiva.' },
           { id: 's3-ma-2-3', name: 'RKC Plank', reps: '3 × 30 seg', rest: '60 seg', detail: 'Core. Tensión máxima.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
@@ -577,7 +577,7 @@ const week3 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's3-mi-2-1', name: 'Barbell Front Squat', reps: '4 × 4 reps', rest: '60 seg', target: '~67,5 kg', detail: '~80% 1RM (85 kg estimado). Codos altos, RPE 8,5. Antes: 2 series de aproximación.' },
-          { id: 's3-mi-2-2', name: 'MB Overhead Throw contra pared', reps: '3 × 6 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo. Lanzamiento tipo line-out.' },
+          { id: 's3-mi-2-2', name: 'Tuck Jumps', reps: '3 × 5 reps', rest: '60 seg', detail: 'Explosivo, contraste del front squat. Rodillas al pecho, aterrizá suave.' },
           { id: 's3-mi-2-3', name: 'Side Plank', reps: '3 × 40 seg/lado', rest: '60 seg', detail: 'Core. Cadera alta.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\'',
@@ -636,7 +636,7 @@ const week3 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's3-v-2-1', name: 'Barbell Shoulder Press', reps: '4 × 4 reps', rest: '60 seg', target: '~34 kg', detail: '~80% 1RM (42 kg estimado). Glúteos apretados, sin inclinarte atrás. Si sale RPE ≤7, 35-36 kg. Antes: 2 series de aproximación.' },
-          { id: 's3-v-2-2', name: 'Pogo Jumps', reps: '3 × 20 reps', rest: '60 seg', detail: 'Explosivo. Contacto corto.' },
+          { id: 's3-v-2-2', name: 'MB Push Press Throw', reps: '3 × 6 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo, contraste del strict press. Desde el pecho, lanzá vertical y atajá.' },
           { id: 's3-v-2-3', name: 'KB Gorilla Row', reps: '3 × 10/10 reps', rest: '60 seg', target: '2 × KB 24 kg', detail: 'Sin rotar el torso.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · escalera 2-4-6-8-10…',
@@ -672,7 +672,7 @@ const week3 = [
       { type: 'strength', title: 'Fuerza', duration: 16, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's3-sa-2-1', name: 'Barbell Clean & Jerk', reps: '4 × 3 reps', rest: '60 seg', target: '~50 kg', detail: 'Power clean + push jerk. Toque y vuelta. Antes: 2 series de aproximación.' },
-          { id: 's3-sa-2-2', name: 'MB Rotational Throw contra pared', reps: '3 × 5/5 reps', rest: '60 seg', target: 'MB 6 kg', detail: 'Explosivo.' },
+          { id: 's3-sa-2-2', name: 'Vertical Jump', reps: '3 × 5 reps', rest: '60 seg', detail: 'Explosivo, contraste del clean & jerk. Máxima altura.' },
           { id: 's3-sa-2-3', name: 'Bird Dog con pausa', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. 2 seg arriba.' },
         ] },
       { type: 'metcon', title: 'Hyrox Gym', duration: 30, format: '5 rondas for time · cap 28\' · core al final de cada ronda',
@@ -728,7 +728,7 @@ const week4 = [
       { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's4-l-2-1', name: 'Barbell Bench Press', reps: '3 × 5 reps', rest: '60 seg', target: '~50 kg', detail: '~65% 1RM, velocidad máxima en cada rep. RPE 6-7. Antes: 2 series de aproximación.' },
-          { id: 's4-l-2-2', name: 'Pogo Jumps', reps: '3 × 15 reps', rest: '60 seg', detail: 'Explosivo. Liviano y rápido.' },
+          { id: 's4-l-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo, contraste del bench. Rápido.' },
           { id: 's4-l-2-3', name: 'Dead Bug lento', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. Lumbar pegada, exhalá al estirar.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 20, format: 'AMRAP 20\'',
@@ -764,7 +764,7 @@ const week4 = [
       { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's4-ma-2-1', name: 'Barbell Bent Over Row', reps: '3 × 8 reps', rest: '60 seg', target: '~55 kg', detail: '~68% 1RM. Control total, pausa 1 seg en el abdomen. Antes: 2 series de aproximación.' },
-          { id: 's4-ma-2-2', name: 'MB Chest Pass contra pared', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo.' },
+          { id: 's4-ma-2-2', name: 'MB Slam', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 10 kg', detail: 'Explosivo, contraste del remo.' },
           { id: 's4-ma-2-3', name: 'Plank Reach', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core. En plancha alta, estirá un brazo adelante sin mover la cadera.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 24, format: 'AMRAP 24\' · A → B → C → D seguido, sin descanso (D = core)',
@@ -800,7 +800,7 @@ const week4 = [
       { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's4-mi-2-1', name: 'Barbell Back Squat', reps: '3 × 5 reps', rest: '60 seg', target: '~70 kg', detail: '~67% 1RM, velocidad en la subida. RPE 6-7. Antes: 2 series de aproximación.' },
-          { id: 's4-mi-2-2', name: 'Plyo Push Ups', reps: '3 × 5 reps', rest: '60 seg', detail: 'Explosivo.' },
+          { id: 's4-mi-2-2', name: 'Jump Squats', reps: '3 × 5 reps', rest: '60 seg', detail: 'Explosivo, contraste de la sentadilla.' },
           { id: 's4-mi-2-3', name: 'Half-Kneeling DB Press', reps: '3 × 8/8 reps', rest: '60 seg', target: 'DB 12 kg', detail: 'Glúteo apretado.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 22, format: '4 rondas for time · cap 22\'',
@@ -859,7 +859,7 @@ const week4 = [
       { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's4-v-2-1', name: 'Barbell Push Press', reps: '3 × 5 reps', rest: '60 seg', target: '~37,5 kg', detail: '~72% 1RM, velocidad. RPE 7. Antes: 2 series de aproximación.' },
-          { id: 's4-v-2-2', name: 'Broad Jump', reps: '3 × 3 reps', rest: '60 seg', detail: 'Explosivo.' },
+          { id: 's4-v-2-2', name: 'MB Overhead Throw contra pared', reps: '3 × 5 reps', rest: '60 seg', target: 'MB 5 kg', detail: 'Explosivo, contraste del push press.' },
           { id: 's4-v-2-3', name: 'Dead Bug lento', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core.' },
         ] },
       { type: 'metcon', title: 'Hybrid Long', duration: 20, format: 'AMRAP 20\' · escalera 2-4-6-8-10…',
@@ -894,7 +894,7 @@ const week4 = [
       { type: 'strength', title: 'Fuerza', duration: 14, format: 'Series por ejercicio · 1\' de descanso entre series',
         exercises: [
           { id: 's4-sa-2-1', name: 'Barbell Hang Power Clean', reps: '3 × 5 reps', rest: '60 seg', target: '~45 kg', detail: 'Rápido y limpio, sin fatigar para el benchmark. Antes: 2 series de aproximación.' },
-          { id: 's4-sa-2-2', name: 'MB Slam', reps: '3 × 8 reps', rest: '60 seg', target: 'MB 10 kg', detail: 'Explosivo.' },
+          { id: 's4-sa-2-2', name: 'Vertical Jump', reps: '3 × 4 reps', rest: '60 seg', detail: 'Explosivo, contraste de la cargada.' },
           { id: 's4-sa-2-3', name: 'Plank Reach', reps: '3 × 8/8 reps', rest: '60 seg', detail: 'Core.' },
         ] },
       { type: 'metcon', title: 'Hyrox Gym Benchmark', duration: 30, format: 'For time · 7 × (Run 400 m + estación) · cap 28\' · core entre estaciones',
