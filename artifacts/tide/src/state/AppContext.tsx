@@ -27,7 +27,7 @@ import {
   integrateFourWeekMesocycle,
   resetPlanFromDate,
 } from '../lib/plan-reset';
-import { FOUR_WEEK_PLAN_ID, MESO_START } from '../data/mesocycle';
+import { FOUR_WEEK_PLAN_ID, MESO_START, MESO_START_LABEL } from '../data/mesocycle';
 
 type Action =
   | { type: 'profile'; payload: Partial<UserProfile> }
@@ -491,7 +491,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       }
       stateRef.current = next;
       setState(next);
-      return { ok: true, message: 'Mesociclo de 4 semanas integrado (alineado al lunes 2/11). Historial y perfil conservados; se descargó un respaldo.' };
+      return { ok: true, message: `Mesociclo de 4 semanas integrado (alineado al lunes ${MESO_START_LABEL}). Historial y perfil conservados; se descargó un respaldo.` };
     },
     emptySet: () => ({ done: false }),
     workoutById,
