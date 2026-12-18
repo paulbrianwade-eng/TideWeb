@@ -251,6 +251,17 @@ export interface Workout {
   modules: SportModule[];
   /** Día sin entrenamiento programado (deporte externo o descanso). */
   externalActivity?: SportActivity;
+  /** Versión para entrenar en casa; se elige en "¿Dónde entrenás?" antes de empezar. */
+  homeVersion?: HomeVersion;
+}
+
+export interface HomeVersion {
+  name: string;
+  subtitle: string;
+  objective: string;
+  duration: string;
+  equipment: string[];
+  blocks: WorkoutBlock[];
 }
 
 export interface UserProfile {

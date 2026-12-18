@@ -10,7 +10,7 @@ import { LibraryScreen } from './screens/LibraryScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { WorkoutSummaryModal } from './components/WorkoutSummaryModal';
 import { ReadinessCheck } from './components/readiness';
-import { applyAdaptations, emptyAnswers } from './lib/adaptations';
+import { applyAdaptations, emptyAnswers, withPlace } from './lib/adaptations';
 import type { AdaptationAnswers } from './lib/adaptations';
 import { clearSessionResume, readSessionResume, saveSessionResume } from './lib/session-resume';
 
@@ -63,8 +63,9 @@ const Router = () => {
     const base = app.workoutById(id);
     if (!base) return undefined;
     if (app.sessionFor(id)?.definition) return app.sessionFor(id)!.definition;
-    const { blocks, rules } = applyAdaptations(base, answers);
-    return { ...base, blocks, adaptations: rules.map((r) => r.label) };
+    const placed = withPlace(base, answers);
+    const { blocks, rules } = applyAdaptations(placed, answers);
+    return { ...placed, blocks, adaptations: rules.map((r) => r.label) };
   };
 
   if (checking) {
@@ -75,8 +76,9 @@ const Router = () => {
           workout={workout}
           onBack={() => setChecking(null)}
           onStart={(a) => {
-            const adapted = applyAdaptations(workout, a);
-            app.startSession({ ...workout, blocks: adapted.blocks, adaptations: adapted.rules.map(r => r.label) });
+            const placed = withPlace(workout, a);
+            const adapted = applyAdaptations(placed, a);
+            app.startSession({ ...placed, blocks: adapted.blocks, adaptations: adapted.rules.map(r => r.label) });
             setAnswers(a);
             setSession(checking);
             setChecking(null);

@@ -71,6 +71,25 @@ const SHORT_BUDGET: Record<WorkoutBlock['kind'], number> = {
  * Aplica todas las reglas activas y devuelve la sesión transformada
  * junto con el detalle de qué cambió y por qué.
  */
+/**
+ * Si el día tiene versión casa y elegís "En casa", la sesión pasa a esa versión
+ * (core + circuito con el equipo de casa). Si no, queda la de gimnasio.
+ */
+export const withPlace = (workout: Workout, a: Pick<AdaptationAnswers, 'place'>): Workout => {
+  const home = workout.homeVersion;
+  if (a.place !== 'casa' || !home) return workout;
+  return {
+    ...workout,
+    name: home.name,
+    subtitle: home.subtitle,
+    objective: home.objective,
+    coachNote: home.objective,
+    duration: home.duration,
+    equipment: home.equipment,
+    blocks: home.blocks,
+  };
+};
+
 export const applyAdaptations = (
   workout: Workout,
   a: AdaptationAnswers,
@@ -202,8 +221,17 @@ export const applyAdaptations = (
     });
   }
 
-  // ── Entreno en casa: sin barra ni rack ──
-  if (a.place === 'casa') {
+  // ── Entreno en casa con versión propia: core + circuito ──
+  if (a.place === 'casa' && workout.homeVersion) {
+    rules.push({
+      id: 'place-home',
+      label: 'Entrenás en casa',
+      effect: "Versión casa: calentamiento + core de 8' + circuito de 25' con tu equipo de casa.",
+    });
+  }
+
+  // ── Entreno en casa sin versión propia: sin barra ni rack ──
+  if (a.place === 'casa' && !workout.homeVersion) {
     const HOME_SWAP: Record<string, string> = {
       'box-squat': 'goblet-squat', 'back-squat': 'goblet-squat', 'front-squat': 'goblet-squat',
       'bench-press': 'push-up', 'push-press': 'kb-shoulder-press', 'overhead-press': 'kb-shoulder-press',
