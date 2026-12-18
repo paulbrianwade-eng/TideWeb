@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, Play } from 'lucide-react';
 import type { Workout } from '../types';
 import type { AdaptationAnswers } from '../lib/adaptations';
-import { applyAdaptations, emptyAnswers } from '../lib/adaptations';
+import { applyAdaptations, emptyAnswers, withPlace } from '../lib/adaptations';
 
 /**
  * ReadinessCheck — las preguntas previas al entrenamiento.
@@ -54,7 +54,7 @@ export const ReadinessCheck = ({
 }) => {
   const [a, setA] = useState<AdaptationAnswers>({ ...emptyAnswers, minutes: 50, place: 'gym' });
   const set = (patch: Partial<AdaptationAnswers>) => setA((prev) => ({ ...prev, ...patch }));
-  const { rules } = applyAdaptations(workout, a);
+  const { rules } = applyAdaptations(withPlace(workout, a), a);
 
   return (
     <div className="min-h-screen bg-canvas pb-32">
@@ -142,6 +142,11 @@ export const ReadinessCheck = ({
             { value: 'casa' as const, label: 'En casa' },
           ]}
         />
+        {a.place === 'casa' && workout.homeVersion && (
+          <p className="-mt-3 text-sm text-muted">
+            {workout.homeVersion.name} · {workout.homeVersion.duration}: core + circuito con barra, mancuernas, saco, cajón, bandas y soga.
+          </p>
+        )}
 
         <Choice
           label="¿Mañana hacés deporte?"

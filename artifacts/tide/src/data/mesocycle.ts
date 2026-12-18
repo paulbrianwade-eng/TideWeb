@@ -1,4 +1,4 @@
-import type { AppState, BlockFormat, BlockKind, ExercisePrescription, Workout, WorkoutBlock } from '../types';
+import type { AppState, BlockFormat, BlockKind, ExercisePrescription, HomeVersion, Workout, WorkoutBlock } from '../types';
 import { buildV7 } from './v7';
 import { getExercise } from './exercises';
 
@@ -32,6 +32,14 @@ interface SourceBlock {
   exercises: SourceExercise[];
 }
 
+interface SourceHome {
+  title: string;
+  subtitle: string;
+  duration: number;
+  intro: string;
+  blocks: SourceBlock[];
+}
+
 interface SourceDay {
   name: string;
   type: 'bigg' | 'run' | 'rest';
@@ -39,6 +47,8 @@ interface SourceDay {
   subtitle?: string;
   intro: string;
   blocks: SourceBlock[];
+  /** Versión casa (core + circuito) que se elige antes de empezar. */
+  home?: SourceHome;
 }
 
 const sourceWeeksTyped = sourceWeeks as unknown as SourceDay[][];
@@ -217,11 +227,11 @@ const equipmentForRoutine = (day: SourceDay, original: Workout): string[] => {
   return [...equipment];
 };
 
-const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workout => {
-  const blocks: WorkoutBlock[] = source.blocks.map((block, index) => {
+const mapBlocks = (sourceBlocks: SourceBlock[], idPrefix: string): WorkoutBlock[] =>
+  sourceBlocks.map((block, index) => {
     const minutes = Math.max(1, Math.round(Number(block.duration) || 1));
     return {
-      id: `${original.id}-m4-b${index + 1}`,
+      id: `${idPrefix}-b${index + 1}`,
       index: index + 1,
       kind: blockKinds[block.type] ?? 'recovery',
       title: block.title,
@@ -231,6 +241,24 @@ const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workou
       items: block.exercises.map(exercise => prescription(exercise, block.type)),
     };
   });
+
+const mapHome = (original: Workout, source: SourceDay, cycleWeek: number): HomeVersion | undefined => {
+  const home = source.home;
+  if (!home) return undefined;
+  const blocks = mapBlocks(home.blocks, `${original.id}-m4-casa`);
+  const minutes = blocks.reduce((total, block) => total + block.minutes, 0);
+  return {
+    name: home.title,
+    subtitle: `${FOUR_WEEK_PHASES[cycleWeek - 1] ?? `Semana ${cycleWeek}`} · ${home.subtitle}`,
+    objective: home.intro,
+    duration: `${minutes} min`,
+    equipment: equipmentForRoutine({ ...source, blocks: home.blocks }, original),
+    blocks,
+  };
+};
+
+const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workout => {
+  const blocks = mapBlocks(source.blocks, `${original.id}-m4`);
   const isRest = source.type === 'rest';
   const isRun = source.type === 'run';
   const runningModules = ['running'] as const;
@@ -262,6 +290,7 @@ const mapDay = (original: Workout, source: SourceDay, cycleWeek: number): Workou
     transfersTo,
     capability: isRest ? 'Recovery' : isRun ? 'Engine' : original.capability,
     externalActivity: isRest ? 'rest' : undefined,
+    homeVersion: mapHome(original, source, cycleWeek),
   };
 };
 
