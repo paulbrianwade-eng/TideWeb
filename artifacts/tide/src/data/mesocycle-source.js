@@ -481,7 +481,7 @@ const week2 = [
             { id: 's2-l-c2-4', name: 'Toco piso toco cielo', reps: 'A · 20', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
             { id: 's2-l-c2-5', name: 'Media sentadilla con salto', reps: 'A · 25', detail: 'Bajás a media sentadilla y saltás; aterrizá suave.' },
             { id: 's2-l-c2-6', name: 'Burpees', reps: 'B · 5', detail: 'Pecho al piso y salto.' },
-            { id: 's2-l-c2-7', name: 'Construcciones', reps: 'B · 10', detail: 'Como las hacías en Charlsfit.' },
+            { id: 's2-l-c2-7', name: 'Construcciones', reps: 'B · 10', detail: 'Plancha en codos y subís a plancha alta apoyando una mano y después la otra; bajás igual. Cada subida y bajada es 1 rep. Cadera quieta.' },
             { id: 's2-l-c2-8', name: 'Hombros con ayuda', reps: 'B · 15', target: 'Barra 30 kg', detail: 'Push press: dip corto y empujás con piernas. Si sale fácil, 40 kg.' },
             { id: 's2-l-c2-9', name: 'Flexiones de brazos', reps: 'B · 20', detail: 'Pecho al piso, cuerpo en bloque.' },
             { id: 's2-l-c2-10', name: 'Estocadas saltando', reps: 'B · 25', detail: 'Cambiás de pierna en el aire.' },
@@ -787,7 +787,7 @@ const week2 = [
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: 'A completar · 50 de todo · por tiempo · cap 25\'',
           exercises: [
-            { id: 's2-sa-c2-1', name: 'Construcciones', reps: '50', detail: 'Como las hacías en Charlsfit.' },
+            { id: 's2-sa-c2-1', name: 'Construcciones', reps: '50', detail: 'Plancha en codos y subís a plancha alta apoyando una mano y después la otra; bajás igual. Cada subida y bajada es 1 rep. Cadera quieta.' },
             { id: 's2-sa-c2-2', name: 'Media sentadilla con salto', reps: '50', detail: 'Bajás a media sentadilla y saltás; aterrizá suave.' },
             { id: 's2-sa-c2-3', name: 'Hombros con ayuda', reps: '50', target: 'Barra 30 kg', detail: 'Push press: dip corto y empujás con piernas. Si sale fácil, 40 kg.' },
             { id: 's2-sa-c2-4', name: 'Toque de hombros', reps: '50', detail: 'En plancha alta, cadera quieta.' },
@@ -880,7 +880,7 @@ const week3 = [
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: 'Pirámide 10-20-30-40-50-60-70 · a completar por tiempo · cap 25\'',
           exercises: [
             { id: 's3-l-c2-1', name: 'Burpees', reps: '10', detail: 'Pecho al piso y salto.' },
-            { id: 's3-l-c2-2', name: 'Construcciones', reps: '20', detail: 'Como las hacías en Charlsfit.' },
+            { id: 's3-l-c2-2', name: 'Construcciones', reps: '20', detail: 'Plancha en codos y subís a plancha alta apoyando una mano y después la otra; bajás igual. Cada subida y bajada es 1 rep. Cadera quieta.' },
             { id: 's3-l-c2-3', name: 'Toco piso toco cielo', reps: '30', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
             { id: 's3-l-c2-4', name: 'Media sentadilla con salto', reps: '40', detail: 'Bajás a media sentadilla y saltás; aterrizá suave.' },
             { id: 's3-l-c2-5', name: 'Sentadillas', reps: '50', detail: 'Sin peso, profundas y rápidas.' },
