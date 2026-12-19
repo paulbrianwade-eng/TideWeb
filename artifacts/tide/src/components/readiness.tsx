@@ -144,7 +144,7 @@ export const ReadinessCheck = ({
         />
         {a.place === 'casa' && workout.homeVersion && (
           <p className="-mt-3 text-sm text-muted">
-            {workout.homeVersion.name} · {workout.homeVersion.duration}: core + circuito con barra, mancuernas, saco, cajón, bandas y soga.
+            {workout.homeVersion.name} · {workout.homeVersion.duration}: movilidad + core + circuito estilo Charlsfit, sin carrera.
           </p>
         )}
 
