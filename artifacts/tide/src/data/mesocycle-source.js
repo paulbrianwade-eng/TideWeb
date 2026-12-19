@@ -306,7 +306,7 @@ const week1 = [
           exercises: [
             { id: 's1-v-c1-1', name: 'Sit ups', reps: '15 reps', target: 'Colchoneta', detail: 'Minuto 1.' },
             { id: 's1-v-c1-2', name: 'Plancha lateral', reps: '20 seg/lado', target: 'Colchoneta', detail: 'Minuto 2.' },
-            { id: 's1-v-c1-3', name: 'Codo rodilla', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 3. Codo a la rodilla contraria, alternando.' },
+            { id: 's1-v-c1-3', name: 'Codo rodilla (Mountain Climbers)', reps: '20 reps', detail: 'Minuto 3. En plancha alta, rodilla al pecho alternando, rápido.' },
             { id: 's1-v-c1-4', name: 'Cortitos', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 4.' },
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: 'Ejercicios combinados · 5\' de cada uno (5 × 5\') · mayor cantidad de vueltas',
@@ -710,7 +710,7 @@ const week2 = [
           exercises: [
             { id: 's2-v-c1-1', name: 'Sit ups', reps: '15 reps', target: 'Colchoneta', detail: 'Minuto 1.' },
             { id: 's2-v-c1-2', name: 'Plancha lateral', reps: '20 seg/lado', target: 'Colchoneta', detail: 'Minuto 2.' },
-            { id: 's2-v-c1-3', name: 'Codo rodilla', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 3. Codo a la rodilla contraria, alternando.' },
+            { id: 's2-v-c1-3', name: 'Codo rodilla (Mountain Climbers)', reps: '20 reps', detail: 'Minuto 3. En plancha alta, rodilla al pecho alternando, rápido.' },
             { id: 's2-v-c1-4', name: 'Cortitos', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 4.' },
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: '4 vueltas por cada pareja · por tiempo · cap 25\'',
@@ -720,7 +720,7 @@ const week2 = [
             { id: 's2-v-c2-3', name: 'Envión', reps: 'B · 20 reps', target: '2 × DB 12,5 kg', detail: 'Cargada al hombro + push jerk.' },
             { id: 's2-v-c2-4', name: 'Flexiones de brazos', reps: 'B · 15 reps', detail: 'Pecho al piso, cuerpo en bloque.' },
             { id: 's2-v-c2-5', name: 'Estocadas saltando', reps: 'C · 10/10 reps', detail: 'Cambiás de pierna en el aire.' },
-            { id: 's2-v-c2-6', name: 'Flexiones con cambio', reps: 'C · 10 reps', detail: 'Como las hacías en Charlsfit.' },
+            { id: 's2-v-c2-6', name: 'Flexiones con cambio', reps: 'C · 10 reps', detail: 'Flexión y saltito de manos hacia un costado: la mano derecha pasa a donde estaba la izquierda. Siguiente flexión, al otro lado.' },
             { id: 's2-v-c2-7', name: 'Sentadillas con peso', reps: 'D · 15 reps', target: '2 × DB 12,5 kg', detail: 'Mancuernas en los hombros.' },
             { id: 's2-v-c2-8', name: 'Remo', reps: 'D · 15 reps', target: '2 × DB 12,5 kg', detail: 'Inclinado a 45°, codos a la cadera.' },
           ] },
@@ -782,7 +782,7 @@ const week2 = [
           exercises: [
             { id: 's2-sa-c1-1', name: 'Sit ups', reps: '20 s', target: 'Colchoneta', detail: 'Tabata A.' },
             { id: 's2-sa-c1-2', name: 'Plancha baja', reps: '20 s', target: 'Colchoneta', detail: 'Tabata A.' },
-            { id: 's2-sa-c1-3', name: 'Codo rodilla', reps: '20 s', target: 'Colchoneta', detail: 'Tabata B.' },
+            { id: 's2-sa-c1-3', name: 'Codo rodilla (Mountain Climbers)', reps: '20 s', detail: 'Tabata B. Rodilla al pecho alternando, rápido.' },
             { id: 's2-sa-c1-4', name: 'Toque de hombros', reps: '20 s', detail: 'Tabata B.' },
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: 'A completar · 50 de todo · por tiempo · cap 25\'',
@@ -1110,7 +1110,7 @@ const week3 = [
           exercises: [
             { id: 's3-v-c1-1', name: 'Sit ups', reps: '15 reps', target: 'Colchoneta', detail: 'Minuto 1.' },
             { id: 's3-v-c1-2', name: 'Plancha lateral', reps: '20 seg/lado', target: 'Colchoneta', detail: 'Minuto 2.' },
-            { id: 's3-v-c1-3', name: 'Codo rodilla', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 3. Codo a la rodilla contraria, alternando.' },
+            { id: 's3-v-c1-3', name: 'Codo rodilla (Mountain Climbers)', reps: '20 reps', detail: 'Minuto 3. En plancha alta, rodilla al pecho alternando, rápido.' },
             { id: 's3-v-c1-4', name: 'Cortitos', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 4.' },
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: '2 circuitos · AMRAP 12\' cada uno · escalera 5-10-15-20-25',
@@ -1184,7 +1184,7 @@ const week3 = [
           exercises: [
             { id: 's3-sa-c1-1', name: 'Sit ups', reps: '20 s', target: 'Colchoneta', detail: 'Tabata A.' },
             { id: 's3-sa-c1-2', name: 'Plancha baja', reps: '20 s', target: 'Colchoneta', detail: 'Tabata A.' },
-            { id: 's3-sa-c1-3', name: 'Codo rodilla', reps: '20 s', target: 'Colchoneta', detail: 'Tabata B.' },
+            { id: 's3-sa-c1-3', name: 'Codo rodilla (Mountain Climbers)', reps: '20 s', detail: 'Tabata B. Rodilla al pecho alternando, rápido.' },
             { id: 's3-sa-c1-4', name: 'Toque de hombros', reps: '20 s', detail: 'Tabata B.' },
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: 'AMRAP 25\' · mayor cantidad de vueltas',
@@ -1514,7 +1514,7 @@ const week4 = [
           exercises: [
             { id: 's4-v-c1-1', name: 'Sit ups', reps: '15 reps', target: 'Colchoneta', detail: 'Minuto 1.' },
             { id: 's4-v-c1-2', name: 'Plancha lateral', reps: '20 seg/lado', target: 'Colchoneta', detail: 'Minuto 2.' },
-            { id: 's4-v-c1-3', name: 'Codo rodilla', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 3. Codo a la rodilla contraria, alternando.' },
+            { id: 's4-v-c1-3', name: 'Codo rodilla (Mountain Climbers)', reps: '20 reps', detail: 'Minuto 3. En plancha alta, rodilla al pecho alternando, rápido.' },
             { id: 's4-v-c1-4', name: 'Cortitos', reps: '20 reps', target: 'Colchoneta', detail: 'Minuto 4.' },
           ] },
         { type: 'metcon', title: 'Circuito Casa', duration: 25, format: 'Escalera 9-12-15-18-21 · a completar por tiempo · cap 25\'',
