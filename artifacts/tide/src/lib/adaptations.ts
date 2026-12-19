@@ -226,7 +226,7 @@ export const applyAdaptations = (
     rules.push({
       id: 'place-home',
       label: 'Entrenás en casa',
-      effect: "Versión casa: calentamiento + core de 8' + circuito de 25' con tu equipo de casa.",
+      effect: "Versión casa estilo Charlsfit: movilidad + core de 8' + circuito de 25' sin carrera.",
     });
   }
 
