@@ -27,7 +27,8 @@
 
 // 31/12/2026 · VERSIÓN PLAYA TEMPORAL (Paul entrena en la playa hasta el 17/1/2027, solo con 2 DB de 12,5 kg):
 //   el `home` de S3 vie/sáb, toda S4 y toda S1 se adaptó a solo mancuernas + arena (barra → DB, cajón →
-//   médano / sentadilla a una pierna, soga → saltos sin soga, elástico → remo a un brazo, colchoneta → toalla).
+//   médano / sentadilla a una pierna, soga → saltos sin soga, elástico → remo a un brazo, colchoneta → toalla)
+//   y cada circuito suma una estación "Corrida en la arena" (100-200 m por vuelta/escalón) dentro del mismo cap.
 //   Los días de entrenamiento hasta el 17/1 se entrenan en esta versión. DESPUÉS DEL 17/1 RESTAURAR el `home`
 //   original de esos días desde el commit d241d7a (la versión gimnasio `blocks` no se tocó).
 
@@ -59,7 +60,7 @@ const week1 = [
       title: 'Push · Casa',
       subtitle: 'S1 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -88,6 +89,7 @@ const week1 = [
             { id: 's1-l-c2-7', name: 'Flexiones pies elevados', reps: 'C · 10 reps', target: 'Médano o escalón', detail: 'Pies sobre un médano, escalón o reposera. Si no hay altura, flexiones con cambio (saltito lateral de manos).' },
             { id: 's1-l-c2-8', name: 'Arranque', reps: 'C · 8 reps', target: 'DB 12,5 kg', detail: 'Del piso a arriba en un movimiento, alternando brazos.' },
             { id: 's1-l-c2-9', name: 'Toco piso toco cielo', reps: 'C · 8 reps', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
+            { id: 's1-l-c2-10', name: 'Corrida en la arena', reps: 'Todos · 100 m por vuelta', target: 'Playa', detail: 'En cada trío, al terminar cada vuelta: pique de 100 m (50 ida y 50 vuelta) en la arena.' },
           ] },
       ],
     },
@@ -132,7 +134,7 @@ const week1 = [
       title: 'Pull · Casa',
       subtitle: 'S1 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -161,6 +163,7 @@ const week1 = [
             { id: 's1-ma-c2-6', name: 'Estocadas saltando', reps: 'C · 10/10 reps', detail: 'Cambiás de pierna en el aire.' },
             { id: 's1-ma-c2-7', name: 'Envión', reps: 'D · 12 reps', target: '2 × DB 12,5 kg', detail: 'Cargada al hombro + push jerk.' },
             { id: 's1-ma-c2-8', name: 'Toco piso toco cielo', reps: 'D · 12 reps', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
+            { id: 's1-ma-c2-9', name: 'Corrida en la arena', reps: 'Todos · 100 m por vuelta', target: 'Playa', detail: 'Al terminar cada vuelta de cada pareja: 100 m (50 y 50) en la arena.' },
           ] },
       ],
     },
@@ -204,7 +207,7 @@ const week1 = [
       title: 'Legs · Casa',
       subtitle: 'S1 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -231,6 +234,7 @@ const week1 = [
             { id: 's1-mi-c2-5', name: 'Envión', reps: '10-15-20-25', target: '2 × DB 12,5 kg', detail: 'Cargada al hombro + push jerk.' },
             { id: 's1-mi-c2-6', name: 'Toco piso toco cielo', reps: '10-15-20-25', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
             { id: 's1-mi-c2-7', name: 'Flexiones de brazos', reps: '10-15-20-25', detail: 'Pecho al piso, cuerpo en bloque.' },
+            { id: 's1-mi-c2-8', name: 'Corrida en la arena', reps: '200 m por escalón', target: 'Playa', detail: 'Después de cada escalón: 200 m de trote rápido por la orilla.' },
           ] },
       ],
     },
@@ -296,7 +300,7 @@ const week1 = [
       title: 'Shoulders · Casa',
       subtitle: 'S1 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -327,6 +331,7 @@ const week1 = [
             { id: 's1-v-c2-8', name: 'Burpees', reps: 'D · 8 reps', detail: 'Pecho al piso y salto.' },
             { id: 's1-v-c2-9', name: 'Toque de hombros', reps: 'E · 20 reps', detail: 'En plancha alta, cadera quieta.' },
             { id: 's1-v-c2-10', name: 'Saltos de soga sin soga', reps: 'E · 60 saltos', detail: 'Saltitos de pies juntos como si tuvieras la soga, ritmo alto. En la arena blanda cuesta más.' },
+            { id: 's1-v-c2-11', name: 'Corrida en la arena', reps: 'Todos · 100 m por vuelta', target: 'Playa', detail: 'En cada combinado, al terminar cada vuelta: pique de 100 m (50 y 50) en la arena.' },
           ] },
       ],
     },
@@ -370,7 +375,7 @@ const week1 = [
       title: 'HYBRID · Charlsfit',
       subtitle: 'S1 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -399,6 +404,7 @@ const week1 = [
             { id: 's1-sa-c2-7', name: 'Estocadas saltando', reps: '14 reps', detail: 'Cambiás de pierna en el aire.' },
             { id: 's1-sa-c2-8', name: 'Remo', reps: '15 reps', target: '2 × DB 12,5 kg', detail: 'Inclinado a 45°, codos a la cadera.' },
             { id: 's1-sa-c2-9', name: 'Burpees', reps: '10 reps', detail: 'Pecho al piso y salto.' },
+            { id: 's1-sa-c2-10', name: 'Corrida en la arena', reps: '200 m por vuelta', target: 'Playa', detail: 'Al terminar cada vuelta: 200 m (100 y 100) por la arena firme.' },
           ] },
       ],
     },
@@ -1100,7 +1106,7 @@ const week3 = [
       title: 'Shoulders · Casa',
       subtitle: 'S3 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1131,6 +1137,7 @@ const week3 = [
             { id: 's3-v-c2-8', name: 'Flexiones pies elevados', reps: 'B · 15', target: 'Médano o escalón', detail: 'Pies sobre un médano, escalón o reposera. Si no hay altura, flexiones con cambio (saltito lateral de manos).' },
             { id: 's3-v-c2-9', name: 'Estocadas', reps: 'B · 20', target: 'Sin peso o 2 × DB 12,5 kg', detail: 'Alternando piernas, rodilla roza el piso.' },
             { id: 's3-v-c2-10', name: 'Toco piso toco cielo', reps: 'B · 25', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
+            { id: 's3-v-c2-11', name: 'Corrida en la arena', reps: 'Todos · 100 m por escalón', target: 'Playa', detail: 'Después de cada escalón de cada circuito: 100 m (50 y 50) en la arena.' },
           ] },
       ],
     },
@@ -1174,7 +1181,7 @@ const week3 = [
       title: 'HYBRID · Charlsfit',
       subtitle: 'S3 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1204,6 +1211,7 @@ const week3 = [
             { id: 's3-sa-c2-7', name: 'Flexiones pies elevados', reps: '15 reps', target: 'Médano o escalón', detail: 'Pies sobre un médano, escalón o reposera. Si no hay altura, flexiones con cambio (saltito lateral de manos).' },
             { id: 's3-sa-c2-8', name: 'Burpees', reps: '10 reps', detail: 'Pecho al piso y salto.' },
             { id: 's3-sa-c2-9', name: 'Remo', reps: '15 reps', target: '2 × DB 12,5 kg', detail: 'Inclinado a 45°, codos a la cadera.' },
+            { id: 's3-sa-c2-10', name: 'Corrida en la arena', reps: '200 m por vuelta', target: 'Playa', detail: 'Al terminar cada vuelta: 200 m (100 y 100) por la arena firme.' },
           ] },
       ],
     },
@@ -1267,7 +1275,7 @@ const week4 = [
       title: 'Push · Casa',
       subtitle: 'S4 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1293,6 +1301,7 @@ const week4 = [
             { id: 's4-l-c2-4', name: 'Hombros con ayuda', reps: '12 reps', target: '2 × DB 12,5 kg', detail: 'Push press con mancuernas: dip corto y empujás con piernas, brazos bloqueados arriba.' },
             { id: 's4-l-c2-5', name: 'Toco piso toco cielo', reps: '12 reps', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
             { id: 's4-l-c2-6', name: 'Saltos de soga sin soga', reps: '60 saltos', detail: 'Saltitos de pies juntos como si tuvieras la soga, ritmo alto. En la arena blanda cuesta más.' },
+            { id: 's4-l-c2-7', name: 'Corrida en la arena', reps: '200 m por vuelta', target: 'Playa', detail: 'Al terminar cada vuelta: 200 m a ritmo cómodo por la arena firme (semana de reset).' },
           ] },
       ],
     },
@@ -1336,7 +1345,7 @@ const week4 = [
       title: 'Pull · Casa',
       subtitle: 'S4 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1365,6 +1374,7 @@ const week4 = [
             { id: 's4-ma-c2-6', name: 'Media sentadilla con salto', reps: 'C · 12 reps', detail: 'Bajás a media sentadilla y saltás; aterrizá suave.' },
             { id: 's4-ma-c2-7', name: 'Remo a un brazo', reps: 'D · 10/10 reps', target: 'DB 12,5 kg', detail: 'Mano libre en la rodilla, espalda plana, codo a la cadera y pausa arriba.' },
             { id: 's4-ma-c2-8', name: 'Toque de hombros', reps: 'D · 16 reps', detail: 'En plancha alta, cadera quieta.' },
+            { id: 's4-ma-c2-9', name: 'Corrida en la arena', reps: 'Todos · 100 m por vuelta', target: 'Playa', detail: 'Al terminar cada vuelta de cada pareja: 100 m (50 y 50) en la arena.' },
           ] },
       ],
     },
@@ -1408,7 +1418,7 @@ const week4 = [
       title: 'Legs · Casa',
       subtitle: 'S4 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1438,6 +1448,7 @@ const week4 = [
             { id: 's4-mi-c2-8', name: 'Burpees', reps: 'D · 8 reps', detail: 'Pecho al piso y salto.' },
             { id: 's4-mi-c2-9', name: 'Estocadas', reps: 'E · 8/8 reps', target: 'Sin peso o 2 × DB 12,5 kg', detail: 'Alternando piernas, rodilla roza el piso.' },
             { id: 's4-mi-c2-10', name: 'Saltos de soga sin soga', reps: 'E · 60 saltos', detail: 'Saltitos de pies juntos como si tuvieras la soga, ritmo alto. En la arena blanda cuesta más.' },
+            { id: 's4-mi-c2-11', name: 'Corrida en la arena', reps: 'Todos · 100 m por vuelta', target: 'Playa', detail: 'En cada combinado, al terminar cada vuelta: pique de 100 m (50 y 50) en la arena.' },
           ] },
       ],
     },
@@ -1504,7 +1515,7 @@ const week4 = [
       title: 'Shoulders · Casa',
       subtitle: 'S4 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1531,6 +1542,7 @@ const week4 = [
             { id: 's4-v-c2-4', name: 'Remo', reps: '9-12-15-18-21', target: '2 × DB 12,5 kg', detail: 'Inclinado a 45°, codos a la cadera.' },
             { id: 's4-v-c2-5', name: 'Toco piso toco cielo', reps: '9-12-15-18-21', target: 'DB 12,5 kg', detail: 'Mancuerna del piso a arriba con brazos bloqueados.' },
             { id: 's4-v-c2-6', name: 'Arranque', reps: '9-12-15-18-21', target: 'DB 12,5 kg', detail: 'Del piso a arriba en un movimiento, alternando brazos.' },
+            { id: 's4-v-c2-7', name: 'Corrida en la arena', reps: '200 m por escalón', target: 'Playa', detail: 'Después de cada escalón: 200 m de trote rápido por la orilla.' },
           ] },
       ],
     },
@@ -1573,7 +1585,7 @@ const week4 = [
       title: 'HYBRID · Charlsfit Benchmark',
       subtitle: 'S4 · Versión PLAYA (hasta 17/1) · solo 2 DB 12,5 kg · movilidad + core + circuito',
       duration: 41,
-      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito simple de 25\' sin carrera, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
+      intro: 'Versión PLAYA (hasta el 17/1) estilo Charlsfit: movilidad, core y un circuito de 25\' con corridas en la arena, solo con 2 mancuernas de 12,5 kg, una toalla y la arena (sin barra, cajón, soga ni elásticos). Objetivo: ≥300 kcal (Garmin): pulsaciones arriba, descansá solo lo justo.',
       blocks: [
         { type: 'warmup', title: 'Movilidad', duration: 8, format: 'Movilidad fija · 7 ejercicios',
           exercises: [
@@ -1600,6 +1612,7 @@ const week4 = [
             { id: 's4-sa-c2-5', name: 'Envión', reps: '60', target: '2 × DB 12,5 kg', detail: 'Cargada al hombro + push jerk.' },
             { id: 's4-sa-c2-6', name: 'Remo', reps: '60', target: '2 × DB 12,5 kg', detail: 'Inclinado a 45°, codos a la cadera.' },
             { id: 's4-sa-c2-7', name: 'Toque de hombros', reps: '60', detail: 'En plancha alta, cadera quieta.' },
+            { id: 's4-sa-c2-8', name: 'Corrida en la arena', reps: '200 m × 7', target: 'Playa', detail: '200 m cada vez que terminás un ejercicio (7 en total). Va en el tiempo del benchmark.' },
           ] },
       ],
     },
